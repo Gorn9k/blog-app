@@ -1,0 +1,26 @@
+<nz-select nzShowSearch
+           nzAllowClear
+           [nzDropdownRender]="renderTemplate"
+           nzPlaceHolder="Выберите теги, которые будут добавлены к посту"
+           nzMode="multiple"
+           [nzNotFoundContent]="notFoundContent"
+           [(ngModel)]="selectedTagIds"
+           (ngModelChange)="changeSelectedOptions($event)">
+  @for (tag of tags(); track tag.id) {
+    <nz-option [nzLabel]="tag.name" [nzValue]="tag.id"></nz-option>
+  }
+</nz-select>
+
+<ng-template #notFoundContent>
+  <p style="text-align: center">Тегов нет</p>
+</ng-template>
+
+<ng-template #renderTemplate>
+  <nz-divider></nz-divider>
+  <div class="container">
+    <input type="text" nz-input [(ngModel)]="newTagName" placeholder="Введите название тега"/>
+    <a class="add-item" (click)="createTag()">
+      Добавить тег
+    </a>
+  </div>
+</ng-template>

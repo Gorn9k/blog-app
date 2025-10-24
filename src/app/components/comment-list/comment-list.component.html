@@ -1,0 +1,29 @@
+<div class="post__creatable_comment">
+  <textarea nz-input
+            placeholder="Введите содержимое комментария"
+            nzAutosize
+            [(ngModel)]="newContent"></textarea>
+  @if (newContent().length) {
+    <nz-icon nzType="send" nzTheme="outline" (click)="createComment()"/>
+  }
+</div>
+
+<nz-list [nzDataSource]="comments() ?? undefined"
+         [nzRenderItem]="item"
+         [nzItemLayout]="'horizontal'"
+         [nzNoResult]="'Комментарии отсутствуют'">
+  <ng-template #item let-item>
+    <nz-comment [nzAuthor]="item.userInfo.username | resolveUsername | cutText : 10"
+                [nzDatetime]="item.createdAt | localTimestamp">
+      <a [routerLink]="'/user-profile/' + item.userInfo.id">
+        <nz-avatar nz-comment-avatar nzIcon="user"
+                   [nzSrc]="item.userInfo.avatarUrl | resolveAvatarUrl">
+        </nz-avatar>
+      </a>
+      <nz-comment-content>
+        <p>{{ item.content }}</p>
+      </nz-comment-content>
+      <!--      <nz-comment-action>Reply to</nz-comment-action>-->
+    </nz-comment>
+  </ng-template>
+</nz-list>

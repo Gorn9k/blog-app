@@ -1,0 +1,11 @@
+@if (profile(); as profile) {
+  <img
+    nz-image
+    [nzSrc]="profile.avatarUrl | resolveAvatarUrl"
+    alt=""
+  />
+  <div class="profile__username">
+    <p>Имя пользователя: {{ profile.username.length ? profile.username : 'NoName' }}</p>
+  </div>
+  <ng-content/>
+}

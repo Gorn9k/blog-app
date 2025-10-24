@@ -1,0 +1,58 @@
+<nz-layout>
+  <nz-sider nzCollapsible nzWidth="200px" [(nzCollapsed)]="isCollapsed">
+    <ul nz-menu nzTheme="dark" nzMode="inline">
+      @if (userInfo(); as profile) {
+        <a class="logo" [routerLink]="'user-profile/' + profile.id" (click)="setSelectedSidebarNavName('profile')">
+          <img
+            nz-image
+            nzDisablePreview
+            [nzSrc]="profile.avatarUrl | resolveAvatarUrl"
+            alt=""
+          />
+          <span
+            [class]="isCollapsed ? 'hidden' : 'unhidden'">{{ profile.username | resolveUsername | cutText : 15}}</span>
+        </a>
+      }
+      <li nz-menu-item (click)="setSelectedSidebarNavName('feed')" [nzSelected]="selectedSidebarNavName() === 'feed'">
+        <a [routerLink]="'feed'">
+          <nz-icon nzType="unordered-list" nzTheme="outline"/>
+          <span>Лента постов</span>
+        </a>
+      </li>
+      <li nz-menu-item (click)="setSelectedSidebarNavName('bar-chart')" [nzSelected]="selectedSidebarNavName() === 'bar-chart'">
+        <nz-icon nzType="bar-chart" nzTheme="outline"/>
+        <span>Графики</span>
+      </li>
+      <li nz-menu-item (click)="setSelectedSidebarNavName('registration')" [nzSelected]="selectedSidebarNavName() === 'registration'">
+        <a [routerLink]="'registration'">
+          <nz-icon nzType="user-add" nzTheme="outline"/>
+          <span>Регистрация</span>
+        </a>
+      </li>
+      @if (!this.userInfo()) {
+        <li nz-menu-item (click)="setSelectedSidebarNavName('login')" [nzSelected]="selectedSidebarNavName() === 'login'">
+          <a [routerLink]="'login'">
+            <nz-icon nzType="login" nzTheme="outline"/>
+            <span>Войти в профиль</span>
+          </a>
+        </li>
+      } @else {
+        <li nz-menu-item (click)="setSelectedSidebarNavName('logout')" [nzSelected]="selectedSidebarNavName() === 'logout'">
+          <a [routerLink]="'login'" (click)="logout()">
+            <nz-icon nzType="logout" nzTheme="outline"/>
+            <span>Выйти из профиля</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </nz-sider>
+  <nz-layout>
+    <nz-content>
+      @if (!this.isLoadingUserInfo()) {
+        <router-outlet/>
+      } @else {
+        Ожидайте. Происходит авторизация пользователя
+      }
+    </nz-content>
+  </nz-layout>
+</nz-layout>

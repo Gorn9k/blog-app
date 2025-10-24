@@ -1,0 +1,9 @@
+@if(posts(); as posts) {
+  @if(isMe()) {
+    <app-my-post-list [posts]="posts" [userProfile]="userProfile()"/>
+  } @else {
+    <app-another-post-list [posts]="posts"/>
+  }
+} @else {
+  Загрузка постов
+}

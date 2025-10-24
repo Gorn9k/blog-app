@@ -1,0 +1,57 @@
+.logo {
+  padding-top: 10px;
+  color: white;
+  text-align: center;
+  cursor: pointer;
+  display: block;
+}
+
+.logo span {
+  margin-left: 10px;
+}
+
+.hidden {
+  opacity: 0;
+}
+
+.ant-menu-dark.ant-menu-dark:not(.ant-menu-horizontal) .ant-menu-item-selected {
+  background: #002140;
+}
+
+.unhidden {
+  opacity: 1;
+  transition: opacity 1s;
+}
+
+nz-header {
+  background: #fff;
+  padding: 0;
+}
+
+nz-content {
+  margin: 16px;
+}
+
+nz-breadcrumb {
+  margin: 16px 0;
+}
+
+.inner-content {
+  padding: 24px;
+  background: #fff;
+  min-height: 360px;
+  border-radius: 8px;
+}
+
+nz-footer {
+  text-align: center;
+}
+
+:host > nz-layout {
+  min-height: 100vh;
+}
+
+nz-layout > nz-layout {
+  overflow: auto;
+  height: 100dvh;
+}

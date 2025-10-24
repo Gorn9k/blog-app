@@ -1,0 +1,24 @@
+@if (writableProfile(); as profile) {
+  <img
+    nz-image
+    [nzSrc]="profile.avatarUrl | resolveAvatarUrl"
+    alt=""
+  />
+  <div class="profile__username">
+    <span>Имя пользователя:</span>
+    @if (isEditMode()) {
+      <input nz-input
+             placeholder="Введите новое имя пользователя"
+             nzVariant="underlined"
+             [value]="newUserName()"
+             [(ngModel)]="newUserName"/>
+    } @else {
+      {{ profile.username | resolveUsername | cutText : 30 }}
+    }
+    <nz-icon nzType="edit" nzTheme="outline" (click)="setIsEditMode()"/>
+  </div>
+  @if (isEditMode()) {
+    <button type="button" class="btn btn-info" (click)="updateUserProfile()">Сохранить имя пользователя</button>
+  }
+  <ng-content/>
+}

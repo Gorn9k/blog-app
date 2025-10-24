@@ -1,0 +1,29 @@
+<nz-card style="width:50%;" [nzTitle]="titleTemplate">
+  @if (title().length) {
+    <div class="inner-ant-card-body">
+      <textarea nz-input
+                placeholder="Введите содержимое поста"
+                nzAutosize
+                [(ngModel)]="content"></textarea>
+      @if (content().length) {
+        <button (click)="createPost()">Опубликовать</button>
+        <app-tag-list (changeSelectedTags)="saveSelectedTags($event)"/>
+      }
+    </div>
+  }
+</nz-card>
+
+<ng-template #titleTemplate>
+  <p>Создание нового поста</p>
+  <input nz-input
+         placeholder="Введите заголовок поста"
+         nzVariant="underlined"
+         [(ngModel)]="title"/>
+</ng-template>
+
+<h5>Ваши посты</h5>
+@for (post of writablePosts(); track post.id) {
+  <app-post [post]="post" (changePost)="updatePost($event)"/>
+} @empty {
+  <p>Постов нет</p>
+}

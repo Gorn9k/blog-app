@@ -1,0 +1,20 @@
+<nz-select nzMode="tags"
+           nzPlaceHolder="Выберите теги для фильрации"
+           [nzNotFoundContent]="notFoundContent"
+           [(ngModel)]="selectedTagIds"
+           (ngModelChange)="changeSelectedTagIds()">
+  @for (tag of tags(); track tag.id) {
+    <nz-option [nzLabel]="tag.name" [nzValue]="tag.id"></nz-option>
+  }
+</nz-select>
+<nz-divider/>
+<h5>Посты пользователей</h5>
+@for (post of posts(); track post.id) {
+  <app-post [post]="post" (changePost)="updatePost($event)"/>
+} @empty {
+  <p>Постов нет</p>
+}
+
+<ng-template #notFoundContent>
+  <p style="text-align: center">Тегов нет</p>
+</ng-template>

@@ -1,0 +1,24 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 50px;
+}
+
+img {
+  height: 150px;
+  width: 150px;
+  align-self: center;
+}
+
+:host > p {
+  text-align: center;
+}
+
+.profile__username {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+  gap: 5px
+}

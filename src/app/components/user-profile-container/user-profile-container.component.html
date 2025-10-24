@@ -1,0 +1,16 @@
+@if(profile(); as profile) {
+  @if(isMe()) {
+    <app-my-profile [profile]="profile">
+      <ng-container [ngTemplateOutlet]="postsContainer"/>
+    </app-my-profile>
+  } @else {
+    <app-another-profile [profile]="profile">
+      <ng-container [ngTemplateOutlet]="postsContainer"/>
+    </app-another-profile>
+  }
+  <ng-template #postsContainer>
+    <app-user-posts-container [userProfile]="profile" [isMe]="isMe()"/>
+  </ng-template>
+} @else {
+  Загрузка пользователя
+}

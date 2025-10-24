@@ -1,0 +1,34 @@
+<ng-template #titleTemplate>
+  <a class="logo" [routerLink]="'/user-profile/' + post().userInfo.id">
+    <img
+      nz-image
+      nzDisablePreview
+      [nzSrc]="post().userInfo.avatarUrl | resolveAvatarUrl"
+      alt=""
+    />
+    <p>{{ post().userInfo.username | resolveUsername | cutText : 15 }}</p>
+  </a>
+  <nz-divider/>
+  <p>{{ post().title }}</p>
+</ng-template>
+<nz-card [nzTitle]="titleTemplate">
+  <p>{{ post().content }}</p>
+  <nz-divider/>
+  <div>Теги: {{ post().tags | tagList }}</div>
+  <nz-divider/>
+  <div class="post-footer">
+    <span>{{ post().likeUserIds.length }}
+      <nz-icon nzType="like" nzTheme="outline" (click)="like()"/></span>
+    <span (click)="setShowComments()"><nz-icon nzType="comment" nzTheme="outline"/></span>
+    <!--    @if (post().createdAt === post().updatedAt) {-->
+    <!--      <span>Опубликован: {{ timestampToLocaleString(post().createdAt) }}</span>-->
+    <!--    } @else {-->
+    <!--      <span>Изменен: {{ timestampToLocaleString(post().updatedAt) }}</span>-->
+    <!--    }-->
+  </div>
+</nz-card>
+
+@if (showComments()) {
+  <app-comment-list [postId]="post().id" [profile]="userInfo()"/>
+  <!--  <app-creatable-comment [postId]="post().id"/>-->
+}
